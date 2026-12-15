@@ -1,11 +1,10 @@
 import os
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from dotenv import load_dotenv
 from app.db.database import close_db
 from app.routes.lessons import lessons_bp
 from app.routes.subjects import subjects_bp
 from app.routes.teachers import teachers_bp
-
 
 def create_app(test_config=None):
     load_dotenv()
@@ -16,7 +15,6 @@ def create_app(test_config=None):
     )
     if test_config:
         app.config.update(test_config)
-
     app.teardown_appcontext(close_db)
     app.register_blueprint(lessons_bp, url_prefix="/api/lessons")
     app.register_blueprint(subjects_bp, url_prefix="/api/subjects")
@@ -24,7 +22,7 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
-        return jsonify({"message": "API планировщика учебного дня работает", "version": "1.0", "endpoints": ["/api/lessons", "/api/subjects", "/api/teachers"]})
+        return render_template("index.html")
 
     @app.get("/api/health")
     def health():

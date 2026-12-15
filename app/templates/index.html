@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Планировщик учебного дня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">У</span><span><b>учебный</b><small>ПЛАНИРОВЩИК</small></span></div>
+  <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+  <nav>
+    <button class="nav-item active" data-section="schedule">▦　Расписание</button>
+    <button class="nav-item" data-section="subjects">▤　Предметы</button>
+    <button class="nav-item" data-section="teachers">♙　Преподаватели</button>
+  </nav>
+  <div class="side-bottom"><div class="tip"><b>✦ Учись в своём ритме</b><p>Планируй занятия и оставляй время на отдых.</p></div><div class="user"><span>И</span><div><b>Мой кабинет</b><small>Учебный профиль</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><span>Рабочее пространство　/　<b id="crumb">Расписание</b></span><small>●　Локальное приложение</small></header>
+<section class="page active" id="page-schedule">
+  <div class="heading"><div><label>ВАШ УЧЕБНЫЙ РИТМ</label><h1>Расписание</h1><p>Все занятия на одной странице — удобно и под контролем.</p></div><button class="primary" id="add">＋ Добавить занятие</button></div>
+  <div class="stats">
+    <article><span>Занятий за день</span><b id="total">—</b><small>В выбранном расписании</small></article>
+    <article><span>Предметов</span><b id="subject-total">—</b><small>В учебной базе</small></article>
+    <article><span>Преподавателей</span><b id="teacher-total">—</b><small>В учебной базе</small></article>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><h2>Учебный календарь</h2><p>Выберите дату, чтобы посмотреть занятия</p></div><div class="date-tools"><button id="prev">‹</button><input type="date" id="date"><button id="next">›</button><button id="today">Сегодня</button></div></div>
+    <div class="date-banner"><b>▣　<span id="date-label">—</span></b><small id="day-count">—</small></div>
+    <div class="table-scroll"><table><thead><tr><th>ВРЕМЯ</th><th>ПРЕДМЕТ</th><th>ПРЕПОДАВАТЕЛЬ</th><th>АУДИТОРИЯ</th><th>ПРИМЕЧАНИЕ</th><th></th></tr></thead><tbody id="lessons"><tr><td colspan="6" class="empty">Загружаем расписание…</td></tr></tbody></table></div>
+    <div class="panel-foot"><span id="footnote">Данные загружаются из базы данных</span><button id="refresh">↻ Обновить</button></div>
+  </div>
+</section>
+<section class="page" id="page-subjects"><div class="heading"><div><label>УЧЕБНАЯ БАЗА</label><h1>Предметы</h1><p>Дисциплины, доступные в расписании.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Все предметы</h2><p>Данные из PostgreSQL</p></div><b class="counter" id="subjects-count">0</b></div><div class="cards" id="subjects"></div></div></section>
+<section class="page" id="page-teachers"><div class="heading"><div><label>УЧЕБНАЯ БАЗА</label><h1>Преподаватели</h1><p>Контактная информация преподавателей.</p></div></div><div class="panel"><div class="panel-head"><div><h2>Преподавательский состав</h2><p>Данные из PostgreSQL</p></div><b class="counter" id="teachers-count">0</b></div><div class="cards" id="teachers"></div></div></section>
+<footer>Планировщик учебного дня　•　Практическая работа №12</footer>
+</main></div>
+<div class="overlay" id="modal"><div class="dialog"><div class="dialog-head"><div><label>УПРАВЛЕНИЕ РАСПИСАНИЕМ</label><h2 id="modal-title">Новое занятие</h2></div><button id="x" class="x">×</button></div>
+<form id="form">
+<label>Предмет<select id="subject-id" required><option value="">Выберите предмет</option></select></label>
+<label>Преподаватель<select id="teacher-id" required><option value="">Выберите преподавателя</option></select></label>
+<div class="form-row"><label>Дата занятия<input type="date" id="lesson-date" required></label><label>Аудитория<input id="room" maxlength="30" placeholder="Например, 329"></label></div>
+<div class="form-row"><label>Начало<input type="time" id="start" required></label><label>Окончание<input type="time" id="end" required></label></div>
+<label>Примечание<textarea id="notes" rows="3" placeholder="Дополнительная информация"></textarea></label>
+<div class="error" id="error"></div><div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button class="primary" type="submit" id="save">Сохранить занятие</button></div>
+</form></div></div><div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
